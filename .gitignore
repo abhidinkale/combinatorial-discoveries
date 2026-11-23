@@ -1,0 +1,10 @@
+__pycache__/
+.DS_Store
+*.o
+*.aux
+*.log
+*.out
+solve_a046671
+solve_a267093
+*.tar.gz
+*.zip
