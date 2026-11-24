@@ -1,0 +1,14 @@
+Subject: Orbit-sum obstructions for five proper circulant weighing matrices
+
+Dear Dr. Gordon,
+
+I am writing about five entries in the La Jolla repository. In standard order–weight notation, the parameters are (516,121), (728,361), (819,361), (920,289), and (969,169). I obtain nonexistence of a proper circulant weighing matrix in each case.
+
+After applying the fixed-translate multiplier theorem, contraction to a prime quotient forces all coefficients away from zero in the quotient to vanish. For the five parameters, assigning signs to the multiplier orbits then leaves no possible positive support count outside the kernel. The attached proof and short Python checker give the full computation.
+
+Would you review these five deductions for the repository and let me know if any already appear in your forthcoming work or another source?
+
+Best regards,
+Abhijeet Shivaji Dinkale
+
+Attachments: CW-proof.md, check_cw.py

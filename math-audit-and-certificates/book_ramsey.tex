@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\title{An 84-vertex certificate for the book Ramsey number $R(B_{20},B_{22})$}
+\author{Abhijeet Shivaji Dinkale}
+\date{November 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We exhibit a two-block circulant graph on 84 vertices in which every edge
+has at most 19 common neighbors and every edge of the complement has at
+most 21 common neighbors in the complement. The upper bound of Dai and Lin
+then gives $R(B_{20},B_{22})=85$.
+\end{abstract}
+
+Let $B_k$ consist of $k$ triangles with a common edge. We use ordinary
+subgraph containment, so edges between pages are unrestricted.
+Section 5.3(j) of Radziszowski's survey \cite{survey} records the lower
+bound $R(B_{n-2},B_n)\ge4n-3$ for $n\le21$. Two-block circulant
+constructions for book Ramsey lower bounds are described in \cite{wesley}.
+
+\paragraph{Construction.}
+Take two copies of $\mathbb Z/42\mathbb Z$, numbered 0 and 1. Put
+\begin{align*}
+X={}&\{1,2,3,6,8,11,12,14,18,19,21,23,24,28,30,31,34,36,39,40,41\},\\
+Y={}&\{0,2,7,8,13,14,16,17,21,23,24,25,27,28,29,30,31,32,35,40\},\\
+Z={}&(\mathbb Z/42\mathbb Z)\setminus(\{0\}\cup X).
+\end{align*}
+Within copies 0 and 1, join vertices of difference in $X$ and $Z$,
+respectively. Join $(0,i)$ to $(1,j)$ when $j-i\in Y$. The two
+within-copy sets are closed under negation and omit zero, so this gives
+a simple undirected graph. Color its edges red and the remaining pairs blue.
+
+\paragraph{Theorem.} $R(B_{20},B_{22})=85$.
+
+\paragraph{Proof.}
+For each unordered pair $u,v$, count vertices $w$ distinct from both
+endpoints such that $uw$ and $vw$ have the color of $uv$. The table gives
+the number of pairs for each count.
+\[
+\begin{array}{c|rrrrr|r}
+\text{color of }uv &17&18&19&20&21&\text{total}\\\hline
+\text{red}&42&315&1344&0&0&1701\\
+\text{blue}&0&0&42&315&1428&1785
+\end{array}
+\]
+For reproducibility the entire table follows from this Python 3 calculation.
+The sets are the ones printed above.
+\begin{verbatim}
+from itertools import combinations
+from collections import Counter
+X = {1,2,3,6,8,11,12,14,18,19,21,23,24,28,30,31,34,36,39,40,41}
+Y = {0,2,7,8,13,14,16,17,21,23,24,25,27,28,29,30,31,32,35,40}
+Z = set(range(1,42)) - X
+def red(i,j):
+    i,j = sorted((i,j))
+    steps = X if j<42 else Z if i>=42 else Y
+    return (j-i)%42 in steps
+table = Counter()
+for i,j in combinations(range(84),2):
+    c = red(i,j)
+    k = sum(red(i,t)==red(j,t)==c for t in range(84)
+            if t!=i and t!=j)
+    table[c,k] += 1
+print(sorted(table.items()))
+\end{verbatim}
+Thus neither color contains the forbidden book, proving the lower bound
+85. Dai and Lin \cite{dai} prove $R(B_{n-2},B_n)\le4n-3$ for $n\ge3$,
+$n\ne6$. Taking $n=22$ proves the reverse inequality.\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{dai} L. Dai and Q. Lin, Book Ramsey numbers via algebraic
+constructions, arXiv:2606.07214 (2026).
+\bibitem{survey} S. P. Radziszowski, Small Ramsey Numbers,
+\emph{Electron. J. Combin.}, Dynamic Survey DS1, revision 18 (2026).
+\bibitem{wesley} J. Wesley, Lower bounds for book Ramsey numbers,
+\emph{Discrete Math.} \textbf{349} (2026), 114913.
+\end{thebibliography}
+\end{document}

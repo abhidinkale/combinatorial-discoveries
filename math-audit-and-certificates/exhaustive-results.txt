@@ -1,0 +1,69 @@
+checked_counts
+2 2
+3 6
+4 42
+5 220
+6 3644
+7 62272
+8 1794762
+9 83280570
+10 6210321492
+11 682849731586
+12 122265164050812
+13 34294930940467990
+14 15007362511642378782
+15 10289219526381559930246
+16 11122192025311990468545994
+17 18822822216102241104230441092
+18 49975965335413310423754562481042
+19 208320769044914903044121094963225436
+
+abhi_tri
+1 1
+2 20
+3 1280
+4 262400
+5 172336640
+6 362631649280
+7 2444725581455360
+8 52804515715254149120
+9 3654168284344820145766400
+10 810181920328696211112009728000
+11 575510260400583306243122436913233920
+12 1309785302964658121693057449772004123607040
+13 9550446444248892541150126437534761295465241640960
+14 223112422960435364531145159753431749632007147288254218240
+
+d_results
+D 3 upper-radius witness exists 0
+D 4 upper-radius witness exists 0
+D 5 upper-radius witness exists 0
+D 9 upper-radius witness exists 0
+D 10 upper-radius witness exists 0
+D 11 upper-radius witness exists 0
+D 17 upper-radius witness exists 0
+D 18 upper-radius witness exists 0
+D 19 upper-radius witness exists 0
+D 25 upper-radius witness exists 0
+D 26 upper-radius witness exists 0
+D 27 upper-radius witness exists 0
+D 28 upper-radius witness exists 0
+D 29 upper-radius witness exists 0
+D 36 upper-radius witness exists 0
+
+s_results
+Sidon 2 3 exists 0
+Sidon 5 4 exists 0
+Sidon 10 5 exists 0
+Sidon 18 6 exists 0
+Sidon 27 7 exists 0
+Sidon 41 8 exists 0
+Sidon 55 9 exists 0
+Sidon 75 10 exists 0
+Sidon 95 11 exists 0
+
+parts_result
+Z_42 union >= 29 exists 0
+Z_44 union >= 34 exists 0
+Z_46 union >= 33 exists 0
+Z_48 union >= 37 exists 0

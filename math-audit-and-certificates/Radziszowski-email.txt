@@ -1,0 +1,12 @@
+Subject: An 84-vertex certificate for R(B_20,B_22) = 85
+
+Dear Professor Radziszowski,
+
+I am sending a two-block circulant coloring of K_84 for the family in §5.3(j) of Small Ramsey Numbers. Its 1,701 red edges have at most 19 common red neighbors, and its 1,785 blue edges have at most 21 common blue neighbors. This gives R(B_20,B_22) ≥ 85. The upper bound of Dai and Lin (arXiv:2606.07214), specialized to n = 22, gives equality.
+
+The attached note specifies the coloring and the full codegree distribution. The Python checker reproduces both distributions from the connection sets. Would you consider the certificate for the survey? I would also appreciate a reference if you know of an earlier construction for this pair.
+
+Best regards,
+Abhijeet Shivaji Dinkale
+
+Attachments: book_ramsey.tex, check_ramsey.py

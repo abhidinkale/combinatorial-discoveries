@@ -1,0 +1,47 @@
+{
+  "CW(516,11)": {
+    "k": 121,
+    "p": 11,
+    "q": 3,
+    "reason": "No m>0 simultaneously achieves (m,m) outside 3*Z_516 and (66-m,55-m) inside 3*Z_516",
+    "result": "PROVED_NO",
+    "s": 11,
+    "v": 516
+  },
+  "CW(728,19)": {
+    "k": 361,
+    "p": 19,
+    "q": 7,
+    "reason": "No m>0 simultaneously achieves (m,m) outside 7*Z_728 and (190-m,171-m) inside 7*Z_728",
+    "result": "PROVED_NO",
+    "s": 19,
+    "v": 728
+  },
+  "CW(819,19)": {
+    "k": 361,
+    "p": 19,
+    "q": 7,
+    "reason": "No m>0 simultaneously achieves (m,m) outside 7*Z_819 and (190-m,171-m) inside 7*Z_819",
+    "result": "PROVED_NO",
+    "s": 19,
+    "v": 819
+  },
+  "CW(920,17)": {
+    "k": 289,
+    "p": 17,
+    "q": 5,
+    "reason": "No m>0 simultaneously achieves (m,m) outside 5*Z_920 and (153-m,136-m) inside 5*Z_920",
+    "result": "PROVED_NO",
+    "s": 17,
+    "v": 920
+  },
+  "CW(969,13)": {
+    "k": 169,
+    "p": 13,
+    "q": 19,
+    "reason": "No m>0 simultaneously achieves (m,m) outside 19*Z_969 and (91-m,78-m) inside 19*Z_969",
+    "result": "PROVED_NO",
+    "s": 13,
+    "v": 969
+  }
+}
