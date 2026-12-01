@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=5.8in,textheight=8.6in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A two-block certificate for the book Ramsey number R(B20,B22) = 85},pdfauthor={Abhijeet Dinkale}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\title{A two-block certificate for the book Ramsey number\\[2pt] $R(B_{20},B_{22})=85$}
+\author{Abhijeet Dinkale}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a red--blue coloring of $K_{84}$ whose largest red and blue books have 19 and 21 pages, respectively. Together with the upper bound of Dai and Lin, this gives $R(B_{20},B_{22})=85$. The coloring is specified by two subsets of $\Z/42\Z$. Edges joining the two copies of the group attain the respective page bounds identically. For edges within a copy, both bounds follow from a single cyclic overlap inequality, which we verify at the 21 nonzero shifts up to sign. We also give the complete distribution of book sizes at the edges of the coloring.
+\end{abstract}
+
+\section{The result}
+A book $B_t$ consists of $t$ triangles with a common edge, called its \emph{spine}. Its pages may be chosen from any $t$ common neighbors of the spine endpoints. Edges among those neighbors are immaterial, since a Ramsey copy is a subgraph. Write $R(B_s,B_t)$ for the least $N$ such that every red--blue coloring of $K_N$ contains a red $B_s$ or a blue $B_t$.
+
+\begin{theorem}\label{thm:main}
+$R(B_{20},B_{22})=85$.
+\end{theorem}
+
+Dai and Lin proved $R(B_{n-2},B_n)\leq 4n-3$ for $n\geq3$, $n\ne6$ \cite[Theorem~1.2]{dl}. They asked for which further values of $n$ this bound is sharp. Their sufficient condition for equality uses a symmetric Hadamard matrix of order $2n-2$ \cite[Lemma~1.1]{dl}. At $n=22$ the required order would be 42. A Hadamard matrix of order greater than two has order divisible by four, so this construction does not supply the witness here.
+
+Two-block circulant colorings have proved effective for book Ramsey lower bounds. Wesley gives constructions for several pairs of book sizes \cite{wesley}, and Chung and Wesley obtain infinite families for books differing by one page \cite{cw}. Here the two books differ by two pages. The specific feature we use is that the two within-block red difference sets partition the nonzero residues. This determines all cross-block book sizes before the individual differences are chosen.
+
+\newpage
+\section{A cyclic criterion}
+We give the counting argument with a parameter $k$, then use it with $k=21$. Let $Q=\Z/(2k)\Z$ with $k\geq3$. Choose $P,S\subseteq Q$ satisfying
+\[
+  0\in P,\qquad P=-P,\qquad |P|=k+1,\qquad |S|=k-1.
+\]
+Set $A=P\setminus\{0\}$ and $C=Q\setminus P$. The vertices are $X_i,Y_i$ for $i\in Q$. Color an edge red precisely in the following cases:
+\begin{align*}
+ X_i X_j &: \quad j-i\in A, &
+ Y_i Y_j &: \quad j-i\in C, &
+ X_i Y_j &: \quad j-i\in S .
+\end{align*}
+Every remaining edge is blue. The two internal rules are invariant under reversal. The third rule always reads the difference from $X$ to $Y$. Thus $S$ need not be symmetric. A vertex in $X$ has red degree $2k-1$ and a vertex in $Y$ has red degree $2k-2$.
+
+For $T\subseteq Q$, put $f_T(d)=|T\cap(d+T)|$, the number of ordered pairs in $T$ whose difference is $d$. Define
+\begin{equation}\label{eq:h}
+ H(d)=f_P(d)+f_S(d).
+\end{equation}
+For an edge $e$, let $b(e)$ be its number of common neighbors in its own color. This is the number of pages in the largest monochromatic book with spine $e$.
+
+\begin{lemma}\label{lem:criterion}
+On a cross-block edge, $b(e)=k-2$ if the edge is red and $b(e)=k$ if it is blue. Within either block, an edge of difference $d\ne0$ satisfies
+\[
+ b(e)=\begin{cases}H(d)-2 & \text{if $e$ is red},\\
+                     H(d) & \text{if $e$ is blue}.\end{cases}
+\]
+Consequently the coloring avoids a red $B_{k-1}$ and a blue $B_{k+1}$ if and only if $H(d)\leq k$ for every $d\ne0$.
+\end{lemma}
+
+\begin{proof}
+Translation of all indices preserves color. For a blue edge $uv$, the number of common blue neighbors is
+\begin{equation}\label{eq:comp}
+ 4k-2-d_R(u)-d_R(v)+r(u,v),
+\end{equation}
+where $r(u,v)$ is the number of common red neighbors and $d_R$ is red degree. Indeed, the union of the two red neighborhoods lies among the $4k-2$ vertices other than $u,v$.
+
+For $X_0Y_d$, a common red neighbor in $X$ has index $d-s\in A$ for some $s\in S$. A common red neighbor in $Y$ has index $s\in S$ with $s-d\in C$. Since $C=-C$, the second condition is $d-s\in C$. Now $A,C$ partition $Q\setminus\{0\}$, so each $s\in S$ contributes exactly once except $s=d$. Hence $r(X_0,Y_d)=k-1-\ind_{d\in S}$. This gives $k-2$ on red edges and, by \eqref{eq:comp}, $k$ on blue edges.
+
+\newpage
+For $X_0X_d$, the red codegree is $f_A(d)+f_S(d)$. Removing zero from $P$ removes two ordered pairs of difference $d$ exactly when $d\in A$, since $A=-A$. Thus the codegree is $H(d)-2\ind_{d\in A}$. On a blue $X$-edge the degree terms in \eqref{eq:comp} cancel $4k-2$, giving $H(d)$.
+
+For $Y_0Y_d$, the red codegree is $f_C(d)+f_{-S}(d)$. Complementation gives $f_C(d)=2k-2|P|+f_P(d)=f_P(d)-2$, and $f_{-S}(d)=f_S(d)$. The red codegree is therefore $H(d)-2$. On a blue $Y$-edge, \eqref{eq:comp} adds two. This proves the formulas. Each nonzero $d$ gives a red edge in one block and a blue edge in the other, so the stated condition is both necessary and sufficient.
+\end{proof}
+
+\section{The certificate at order 84}
+The certificate was found by a randomized tabu search implemented in C++.
+The search used two circulant blocks of order 42. In the complementary
+search space, the two within-block red difference sets partitioned the
+nonzero residues. A move flipped either a pair of opposite within-block
+differences (with the corresponding change in the other block) or one
+cross-block difference. The objective summed the excess above the
+applicable page limit, over translation representatives of the spines.
+After reaching zero penalty, the program checked the full adjacency
+matrix before saving the difference sets.
+
+In $Q=\Z/42\Z$ take
+\begin{align}
+ P &= \{0,21\}\cup\{\pm1,\pm2,\pm3,\pm6,\pm8,\pm11,\pm12,\pm14,\pm18,\pm19\},\nonumber\\
+ S &= \{0,2,7,8,13,14,16,17,21,23,24,25,27,28,29,30,31,32,35,40\}.
+ \label{eq:sets}
+\end{align}
+Here $21=-21$ in $Q$. Thus $P$ has 22 elements and $S$ has 20, as required. The symmetry $f_T(d)=f_T(-d)$ leaves only the shifts $1\leq d\leq21$. Table~\ref{tab:h} lists both summands of \eqref{eq:h}.
+
+\begin{table}[ht]
+\centering
+\caption{Cyclic overlaps for the sets in \eqref{eq:sets}. All shifts are modulo 42.}\label{tab:h}
+\smallskip
+\begin{tabular}{r@{\qquad}*{11}{r}}
+\toprule
+$d$ &1&2&3&4&5&6&7&8&9&10&11\\
+\midrule
+$f_P(d)$&10&11&12&10&12&12&10&10&12&12&12\\
+$f_S(d)$&10&10&9&10&9&9&11&10&9&9&9\\
+$H(d)$&20&21&21&20&21&21&21&20&21&21&21\\
+\midrule
+$d$ &12&13&14&15&16&17&18&19&20&21&\\
+\midrule
+$f_P(d)$&13&12&9&10&11&12&11&10&15&10&\\
+$f_S(d)$&8&8&11&11&9&9&8&10&6&10&\\
+$H(d)$&21&20&20&21&20&21&19&20&21&20&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At shift 18, for example, $s+18$ belongs to $S$ for exactly eight choices of $s\in S$, namely $7,13,14,17,24,31,32,40$. The corresponding count in $P$ is 11, giving $H(18)=19$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Table~\ref{tab:h} gives $\max_{d\ne0}H(d)=21$. Lemma~\ref{lem:criterion} now excludes a red $B_{20}$ and a blue $B_{22}$ on the 84 vertices, whence $R(B_{20},B_{22})\geq85$. On the other hand, $22\geq3$ and $22\ne6$, so Theorem~1.2 of Dai and Lin \cite{dl} gives
+\[
+ R(B_{20},B_{22})\leq 4\cdot22-3=85.\qedhere
+\]
+\end{proof}
+
+\newpage
+\section{Book sizes at individual edges}
+The table also determines how often each extremal book occurs as the largest book on a fixed spine. Within a block, a shift $1\leq d<21$ represents 42 distinct unordered pairs. Shift 21 represents only 21, as translation by 21 reverses the endpoints of such a pair. For each shift, one block supplies red edges and the other blue edges. In particular, shift 18 alone accounts for 42 red spines with 17 pages and 42 blue spines with 19 pages.
+
+There are $42|S|=840$ red cross-block edges, all with 19 pages. The other $42(42-|S|)=924$ cross-block edges are blue, each with 21 pages. Incorporating the within-block counts gives Table~\ref{tab:hist}.
+
+\begin{table}[ht]
+\centering
+\caption{Number of spines by color and maximum book size at the spine.}\label{tab:hist}
+\smallskip
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{5}{c}{Number of pages} & \\
+\cmidrule(lr){2-6}
+Spine color & 17 & 18 & 19 & 20 & 21 & Total\\
+\midrule
+Red  & 42 & 315 & 1,344 & 0   & 0     & 1,701\\
+Blue & 0  & 0   & 42    & 315 & 1,428 & 1,785\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The totals sum to $\binom{84}{2}=3{,}486$. They also agree with the degree count: the 42 vertices of red degree 41 and the 42 of red degree 40 give $42(41+40)/2=1{,}701$ red edges.
+
+A second check concerns the overlaps themselves. Every ordered pair of distinct elements of $T$ contributes to exactly one nonzero shift, so
+\[
+ \sum_{d\ne0}H(d)=22\cdot21+20\cdot19=842.
+\]
+Of the 41 nonzero shifts, 24 have $H(d)=21$, 15 have $H(d)=20$, and two have $H(d)=19$. Their total shortfall from the bound is $15+2\cdot2=19$, which agrees with $41\cdot21-842$. More generally, under the size assumptions of Lemma~\ref{lem:criterion},
+\[
+  \sum_{d\ne0}\bigl(k-H(d)\bigr)
+     = k(2k-1)-(k+1)k-(k-1)(k-2)=k-2.
+\]
+Thus any successful choice of sets must attain $H(d)=k$ at a minimum of $(2k-1)-(k-2)=k+1$ nonzero shifts: each shift below $k$ consumes at least one unit of the shortfall. This restricts the overlap profiles one may use to seek further sharp instances at $n=k+1$.
+
+\newpage
+\section*{Appendix. Reproducing the calculation}
+The following Python 3 listing reconstructs the edges directly from \eqref{eq:sets}. For each edge it tests the other 82 vertices as possible pages. Its counts use neither the overlap identity nor Table~\ref{tab:h}. Running the listing gives the two rows of Table~\ref{tab:hist}, omitting zero entries.
+
+\begin{small}
+\begin{verbatim}
+from collections import Counter
+from itertools import combinations
+m = 42
+steps = {1, 2, 3, 6, 8, 11, 12, 14, 18, 19}
+P = {0, 21} | steps | {-x % m for x in steps}
+S = {0, 2, 7, 8, 13, 14, 16, 17, 21, 23, 24, 25, 27,
+     28, 29, 30, 31, 32, 35, 40}
+vertices = range(2*m)
+def red(u, v):                    # called on distinct vertices
+    u, v = sorted((u, v))
+    d = (v-u) % m
+    if v < m:
+        return d in P
+    if u >= m:
+        return d not in P
+    return d in S
+
+hist = {True: Counter(), False: Counter()}
+for u, v in combinations(vertices, 2):
+    c = red(u, v)
+    pages = sum(red(u, w) == c and red(v, w) == c
+                for w in vertices if w != u and w != v)
+    hist[c][pages] += 1
+for c in (True, False):
+    print(dict(sorted(hist[c].items())))
+\end{verbatim}
+\end{small}
+
+\noindent\textit{Computational materials.} The accompanying script
+\texttt{verify\_ramsey84.py} checks the overlap prediction against the direct count on every edge. It uses only the Python standard library.
+
+\smallskip
+\noindent\textit{Research tools.} The author conceived and directed the investigation. Codex and Antigravity, primarily using Astra and Neon, assisted with implementation and verification. Codex also assisted with the overlap argument, literature review, and drafting.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}
+\bibitem{cw} S. Chung and W. J. Wesley,
+\emph{Constructions for nearly diagonal book Ramsey numbers},
+\href{https://arxiv.org/abs/2610.36522}{arXiv:2610.36522} (2026).
+\bibitem{dl} L. Dai and Q. Lin,
+\emph{Book Ramsey numbers via algebraic constructions},
+\href{https://arxiv.org/html/2606.07214v2}{arXiv:2606.07214v2} (2026).
+\bibitem{wesley} W. J. Wesley, Lower bounds for book Ramsey numbers,
+\emph{Discrete Mathematics} \textbf{349} (2026), article 114913.
+\href{https://doi.org/10.1016/j.disc.2025.114913}{doi:10.1016/j.disc.2025.114913}.
+\end{thebibliography}
+\end{document}
