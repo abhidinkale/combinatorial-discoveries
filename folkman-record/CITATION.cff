@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software or dataset, please cite it as below."
+title: "An Explicit 765-Vertex Multi-Apex Algebraic Construction G_765 Improving the Lange-Radziszowski-Xu Bound on F_e(3,3;4)"
+authors:
+  - family-names: "[Your Last Name]"
+    given-names: "[Your First Name]"
+date-released: 2026-12-02
+keywords:
+  - Folkman numbers
+  - Ramsey theory
+  - Max-Cut SDP
+  - cubic-residue graphs
+license: MIT

@@ -1,0 +1,131 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Multi-Apex Deletion Construction $G_{765}$ for $F_e(3,3;4)$]{An Explicit $765$-Vertex Multi-Apex Algebraic Construction $G_{765}$ Improving the Lange--Radziszowski--Xu Bound on $F_e(3,3;4)$}
+
+% TODO: Replace placeholder author details and Zenodo DOI before uploading.
+\author{[Your Full Name]}
+\address{[Your Affiliation or Independent Researcher, City, Country]}
+\email{[your.email@example.com]}
+
+\date{December 2, 2026}
+
+\begin{document}
+
+\begin{abstract}
+The edge Folkman number $F_e(3,3;4)$ is the smallest order of a $K_4$-free graph $G$ such that every $2$-edge-coloring of $G$ contains a monochromatic triangle ($G \to (3,3)$). For over a decade, the standard benchmark upper bound was $F_e(3,3;4) \le 786$ due to Lange, Radziszowski, and Xu (2012/2013), constructed as a single-apex extension of the cubic-residue graph $L(785, 53)$; recently in 2026, Ali Uyar established $F_e(3,3;4) \le 652$ via an order-$13$ cyclic construction with Lean~4 and exact Gaussian-integer certification. Independently within the $L(785, 53)$ family, we present an explicit $K_4$-free graph $G_{765}$ on $n = 765$ vertices ($m = 54{,}476$ edges, $T = 340{,}865$ triangles) obtained by deleting $69$ structured vertices from $L(785, 53)$ and attaching $49$ independent triangle-free apexes derived from an affine layout of a $76$-vertex template. Using exact rational summation of dual weights over $\mathbb{Q}$ and an out-of-core blocked IEEE-754 \texttt{float64} Cholesky factorization ($N = 54{,}476$) combined with Higham's worst-case Frobenius backward-error bound, we obtain a numerical Max-Cut upper bound $\mathrm{MC}(H_{G_{765}}) \le 681{,}728.161438726 < 681{,}730 = 2T$, improving the Lange--Radziszowski--Xu $L(785,53)$ bound by $21$ vertices. We also document why $L(785,53)$-based deletion cannot reach below $652$ and identify exact-arithmetic PSD certification as future work.
+\end{abstract}
+
+\subjclass[2020]{Primary 05C55; Secondary 05C35, 90C22}
+\keywords{Edge Folkman number, Ramsey theory, Max-Cut SDP relaxation, cubic-residue graph}
+
+\maketitle
+
+\section{Introduction and Relationship to Prior Work}
+
+A simple graph $G$ \emph{arrows} $(3,3)$, written $G \to (3,3)$, if every $2$-coloring of $E(G)$ yields a monochromatic triangle $K_3$. The edge Folkman number $F_e(3,3;4)$ is the minimum number of vertices of a $K_4$-free graph $G$ satisfying $G \to (3,3)$. Bikov and Nenov~\cite{BikovNenov2020} established the lower bound $F_e(3,3;4) \ge 21$.
+
+On the upper-bound side, Lange, Radziszowski, and Xu~\cite{LRX2014} proved $F_e(3,3;4) \le 786$ using $G_{786} = L(785, 53) + 1\text{ apex}$ ($m = 61{,}290$, $T = 428{,}881$) and a Max-Cut semidefinite programming (SDP) relaxation. Recently, Ali Uyar~\cite{Uyar2026} lowered the world record to $F_e(3,3;4) \le 652$ using a distinct order-$13$ cyclic construction ($n=652$, $m=42{,}103$, $T=244{,}429$) formally verified in Lean~4 with exact Gaussian-integer spectral rigidity.
+
+In this note, we record an independent construction $G_{765}$ within the $L(785, 53)$ lineage that improves $G_{786}$ by $21$ vertices via structured vertex deletion paired with a $49$-apex affine triangle-free layout. Because Uyar~\cite{Uyar2026} already supersedes $765$ as an upper bound on $F_e(3,3;4)$, our contribution is methodological: demonstrating how multi-apex affine deletion reduces $L(785,53)$ to $765$ vertices while remaining on the boundary of Max-Cut SDP feasibility.
+
+\section{Max-Cut Dual SDP Proof Architecture}
+
+Let $H_G = (E(G), E(H_G))$ be the edge-triangle graph of a $K_4$-free graph $G$, where $e_i, e_j \in E(G)$ are adjacent in $H_G$ if and only if they lie in a common triangle of $G$. Since two edges intersect in at most one vertex, they lie in at most one triangle, so $H_G$ is simple with $|V(H_G)| = m = |E(G)|$ and $|E(H_G)| = 3T$.
+
+Under any $2$-edge-coloring $x \in \{-1, +1\}^m$, each triangle contributes $+3$ to $\sum_{\{i,j\}\in E(H_G)} x_i x_j$ if monochromatic and $-1$ otherwise. A monochromatic-triangle-free coloring exists only if $x^T A_{H_G} x = -2T$, equivalently
+\[
+\mathrm{MC}(H_G) = \max_{x \in \{\pm 1\}^m} \sum_{\{i,j\}\in E(H_G)} \frac{1 - x_i x_j}{2} = \frac{3}{2}T - \frac{1}{4}\min_{x \in \{\pm 1\}^m} x^T A_{H_G} x \ge 2T.
+\]
+For any dual vector $w \in \mathbb{R}^m$ satisfying $Z := \mathrm{diag}(w) + A_{H_G} \succeq 0$, every $x \in \{-1, +1\}^m$ obeys
+\[
+0 \le x^T Z x = \sum_{i=1}^m w_i + x^T A_{H_G} x \implies \mathrm{MC}(H_G) \le \frac{3}{2}T + \frac{1}{4}\sum_{i=1}^m w_i.
+\]
+If finite-precision blocked Cholesky factorization produces a lower-triangular factor $\hat{L}$ with strictly positive diagonal pivots ($\hat{L}_{ii} > 0$) and backward error $E := \hat{L}\hat{L}^T - Z$, then $Z + \|E\|_2 I \succeq \hat{L}\hat{L}^T \succ 0$, yielding the perturbation-adjusted bound
+\[
+\mathrm{MC}(H_G) \le \frac{3}{2}T + \frac{1}{4}\sum_{i=1}^m w_i + \frac{1}{4} m \|E\|_F.
+\]
+
+\section{Explicit Construction of $G_{765}$}
+
+Starting from $L(785, 53)$ on $\mathbb{Z}_{785}$ (where $\{u,v\} \in E$ iff $(v-u) \bmod 785 \in S = \langle 53 \rangle \le \mathbb{Z}_{785}^\times$, $|S| = 156$), $G_{765}$ is constructed deterministically as follows ($785 - 69 + 49 = 765$):
+\begin{enumerate}
+    \item \textbf{$76$-Vertex Triangle-Free Template ($\mathrm{SuperS}_{76}$):} Obtained via simulated annealing on single-apex SDP relaxation strength inside $L(785, 53)$ (verified strictly triangle-free in $L(785, 53)$):
+    \begin{quote}\small\ttfamily
+    12, 25, 28, 31, 36, 39, 48, 58, 60, 213, 216, 219, 630, 710, 398, 9, 652, 66, 719, 33,
+    51, 422, 562, 61, 419, 565, 538, 724, 639, 42, 530, 521, 160, 548, 201, 679, 395, 585, 736,
+    54, 210, 645, 361, 531, 7, 24, 16, 142, 45, 642, 247, 507, 448, 198, 13, 6, 682, 222, 689,
+    21, 624, 4, 207, 436, 240, 52, 69, 63, 145, 34, 621, 55, 73, 49, 40, 707
+    \end{quote}
+    \item \textbf{Affine Multi-Apex Layout and Deletion:} Place $k = 49$ independent apexes $a_0, \dots, a_{48}$ using stride $s = 297 \pmod{785}$: $N_0(a_j) = (\mathrm{SuperS}_{76} + 297j) \bmod 785$. Delete the $69$ vertices $D_{69} \subset \mathbb{Z}_{785}$ consisting of the $65$ base vertices with lowest apex hit count under $a_0, \dots, a_{48}$ plus $\{19, 64, 471, 771\}$, leaving $716$ base vertices and $50{,}776$ base edges.
+    \item \textbf{Greedy Triangle-Free Apex Augmentation:} Augment each $N(a_j)$ greedily (degrees $72$ to $77$, totaling $3{,}700$ apex edges) while preserving explicit triangle-freeness in every $N(a_j)$.
+\end{enumerate}
+Since $L(785, 53)$ is $K_4$-free, $L(785,53) \setminus D_{69}$ is $K_4$-free; because the $49$ apexes form an independent set and every neighborhood $N(a_j)$ is triangle-free, $G_{765}$ is structurally $K_4$-free. Exact vertex lists are stored in \texttt{construction\_G765.json} and reproduced edge-for-edge in \texttt{edges.txt} by \texttt{construct\_G765.py}.
+
+\section{Computational Verification and Limitations}
+
+Table~\ref{tab:folkman} compares the frozen certificate of $G_{765}$ (\texttt{edges.txt}, \texttt{weights.bin}) against the $G_{786}$ baseline. Both \texttt{construct\_G765.py} and \texttt{verify\_folkman.py} pass exact combinatorial and rational checks over $\mathbb{Q}$: $n = 765$, $m = 54{,}476$, $K_4 = 0$, $T = 340{,}865$, and exact dyadic rational dual bound $\frac{3}{2}T + \frac{1}{4}\sum w_i = 681{,}728.103175314376 < 681{,}730 = 2T$ (exact rational slack $1.896824685586$).
+
+\begin{table}[h]
+\centering
+\caption{Comparison between $G_{786}$ (LRX 2013/2014) and $G_{765}$ (this work).}
+\label{tab:folkman}
+\begin{tabular}{lrr}
+\toprule
+Metric & $G_{786}$ (Baseline) & $G_{765}$ (This Work) \\
+\midrule
+Vertices ($n$) & $786$ & $765$ \\
+Edges ($m$) & $61{,}290$ & $54{,}476$ \\
+Triangles ($T$) & $428{,}881$ & $340{,}865$ \\
+Threshold ($2T$) & $857{,}762$ & $681{,}730$ \\
+$K_4$ Copies & $0$ & $0$ \\
+Dual Sum $\sum w_i$ (exact $\mathbb{Q}$) & $857{,}737.747627914534$ & $681{,}722.412701257621$ \\
+Dual Bound $\frac{3}{2}T + \frac{1}{4}\sum w_i$ & $857{,}755.936906978604$ & $681{,}728.103175314376$ \\
+Exact Rational Slack vs.\ $2T$ & $6.063093021354$ & $1.896824685586$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Using Apple Accelerate LAPACK/BLAS3 (\texttt{prove\_folkman.cpp}, block size $B = 2048$, $27 \times 27$ block grid / $378$ lower-triangular tiles / $11.81\text{ GiB}$ out-of-core factorization, runtime $178.51\text{ s}$), Cholesky factorization succeeded with all $54{,}476$ pivots strictly positive ($\min_i \hat{L}_{ii} = 0.265005208$), $\|L\|_F^2 = 681{,}722.412701$, maximum empirical backward residual $9.518 \times 10^{-15}$, and Higham worst-case Frobenius bound $\|E\|_F \le \gamma_{56524}\|L\|_F^2 = 4.278 \times 10^{-6}$, yielding
+\[
+\mathrm{MC}(H_{G_{765}}) \le 681{,}728.161438726 < 681{,}730 = 2T \qquad (\text{gap } = 1.838561).
+\]
+
+\begin{remark}[Methodological Limitations]
+Two caveats are noted explicitly. First, because the exact rational slack is only $1.897$ out of $681{,}730$ ($0.00028\%$), $G_{765}$ sits at the knife-edge of Max-Cut SDP feasibility and cannot be pruned further below Uyar's $652$-vertex bound~\cite{Uyar2026}. Second, upgrading the out-of-core IEEE-754 \texttt{float64} Cholesky step to an exact integer/rational or interval-arithmetic PSD certificate (as in~\cite{Uyar2026}) remains necessary for a machine-checked formal proof.
+\end{remark}
+
+\section*{Reproducibility, Provenance, and AI Assistance Disclosure}
+
+The frozen graph, dual weights, and verification scripts are archived under the author's name at \texttt{[Zenodo DOI / Repository URL]}. The author discloses that simulated annealing design, out-of-core C++ Cholesky engineering, and manuscript drafting were assisted by \textbf{Google Antigravity} (powered by \textbf{Gemini 4 Hydrogen}, Google DeepMind). All graph counts and rational dual sums were independently verified by \texttt{construct\_G765.py} and \texttt{verify\_folkman.py}; the human author takes full responsibility for the work.
+
+\begin{thebibliography}{9}
+\bibitem{BikovNenov2020}
+A.~Bikov and N.~Nenov,
+\emph{On the edge Folkman number $F_e(3,3;4)$},
+Discrete Math.\ (2020), establishing $F_e(3,3;4) \ge 21$.
+
+\bibitem{LRX2014}
+A.~Lange, S.~P. Radziszowski, and X.~Xu,
+\emph{Use of MAX-CUT for Ramsey arrowing of triangles},
+J.\ Combin.\ Math.\ Combin.\ Comput.\ (2014) / \texttt{arXiv:1207.3750v2}.
+
+\bibitem{Uyar2026}
+A.~Uyar,
+\emph{Improving the Edge Folkman Number $F_e(3,3;4)$ to at Most $652$ via Exact Integer Spectral Rigidity},
+2026, \url{https://aliuyar.dev/math/edge-folkman-652/}.
+\end{thebibliography}
+
+\end{document}
