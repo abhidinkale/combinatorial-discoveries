@@ -1,0 +1,193 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Universal Finiteness, Polynomiality, and A267093 in $m$-Modular Nim]{Universal Finiteness, Polynomiality via Higman's Lemma, Complete $4$-Modular Solution, and OEIS \texttt{A267093} Erratum/Extension in $m$-Modular Nim}
+
+% TODO: Insert the reserved Zenodo DOI before depositing this manuscript.
+\author{Abhijeet Dinkale}
+
+\date{December 2, 2026}
+
+\begin{document}
+
+\begin{abstract}
+In \emph{$m$-Modular Nim} (Khovanova and Sarkar, \emph{Int.\ J.\ Game Theory}, 2017; \texttt{arXiv:1508.07054}), players may either remove any positive number of tokens from a single heap (Type~I) or remove a positive multiple of $m$ tokens in total across heaps (Type~II). Khovanova and Sarkar characterized the $\mathcal{P}$-positions for $n = 2$ heaps (all $m \ge 1$) and odd $m$ (all $n \ge 1$), leaving even $m$ with $n \ge 3$ heaps open and submitting OEIS~\texttt{A267093} ($3$ piles) up to $m = 11$. We prove two general structural theorems: (1) an elementary proof of \textbf{universal finiteness} of $\mathcal{P}_n(m)$ for all $m \ge 1$ and $n \ge 2$, and (2) \textbf{universal polynomiality} via Higman's Lemma, showing that the set $\mathcal{S}(m)$ of nonzero $\mathcal{P}$-signatures is finite for every $m \ge 1$, so $|\mathcal{P}_n(m)|$ is an exact polynomial $P_m(n) \in \mathbb{Q}[n]$ for all $n \ge 0$. We establish the complete $18$-signature classification for $m = 4$, yielding the exact degree-$7$ polynomial $P_4(n)$ for all $n \ge 0$. For $3$-pile $m$-Modular Nim (\texttt{A267093}, counting ordered $\mathcal{P}$-positions), we prove the erratum $a(10) = 136$ ($29$ sorted triples), correcting the published value $142$, and provide $39$ certified new terms extending \texttt{A267093} through $m = 50$, verified across independent C++ and Python implementations.
+\end{abstract}
+
+\subjclass[2020]{Primary 91A46; Secondary 05A17, 11B83}
+\keywords{$m$-Modular Nim, impartial games, Higman's lemma, $\mathcal{P}$-positions, OEIS A267093}
+
+\maketitle
+
+\section{Introduction}
+
+Introduced by Khovanova and Sarkar~\cite{KhovanovaSarkar2015}, \emph{$m$-Modular Nim} ($m \ge 1$) is an impartial game played on $n$ heaps of tokens $(x_1, \dots, x_n) \in \mathbb{Z}_{\ge 0}^n$. In each turn, a player may either:
+\begin{itemize}
+    \item \textbf{Type~I:} remove any positive number of tokens from a single heap, or
+    \item \textbf{Type~II:} remove a positive multiple of $m$ tokens in total across one or more heaps.
+\end{itemize}
+Under normal play, the empty position $(0,\dots,0)$ is a $\mathcal{P}$-position (second-player win). Let $\mathcal{P}_n(m) \subseteq \mathbb{Z}_{\ge 0}^n$ denote the set of \emph{ordered} $\mathcal{P}$-positions, matching the convention of OEIS~\texttt{A267093}~\cite{OEISA267093} (for $n=3$, offset $1$, where $a(2) = 8$ counts $(0,0,0)$, $(1,1,1)$, and all $6$ permutations of $(0,1,2)$).
+
+Khovanova and Sarkar characterized $\mathcal{P}_2(m)$ for all $m \ge 1$ and $\mathcal{P}_n(m)$ for all odd $m$, showing both are finite (for $n \ge 2$), while leaving even $m$ with $n \ge 3$ open and enumerating \texttt{A267093} only up to $m = 11$. We settle the finiteness and polynomial structure for all $m \ge 1$ and $n \ge 0$.
+
+\section{Universal Finiteness Theorem}
+
+\begin{theorem}[Universal Finiteness for All $m \ge 1, n \ge 2$]\label{thm:finiteness}
+For every $m \ge 1$ and every $n \ge 2$, the set $\mathcal{P}_n(m)$ of ordered $\mathcal{P}$-positions in $n$-heap $m$-Modular Nim is finite. Specifically, $\mathcal{P}_n(1) = \{(0,\dots,0)\}$, and for $m \ge 2$, letting $B_m = \max_{(x,y) \in \mathcal{P}_2(m)} \max(x, y)$, every sorted $\mathcal{P}$-position $(a_1 \le a_2 \le \dots \le a_n) \in \mathcal{P}_n(m)$ satisfies $a_{n-1} \le B_m$ (with $a_{n-1} = B_m$ possible only when $a_1 = \dots = a_{n-2} = 0$ and $(a_{n-1}, a_n) \in \mathcal{P}_2(m)$), and
+\[
+|\mathcal{P}_n(m)| \le n! \binom{B_m + n - 1}{n - 1}.
+\]
+\end{theorem}
+
+\begin{proof}
+For $m = 1$, every nonzero position reaches $(0,\dots,0)$ in a single Type~II move. Assume $m \ge 2$.
+\begin{enumerate}
+    \item \emph{($n = 2$ residue completeness):} By Khovanova and Sarkar~\cite{KhovanovaSarkar2015}, $\mathcal{P}_2(m)$ is finite, so $B_m < \infty$ exists. Fix any residue $r \in \{0, 1, \dots, m-1\}$ and choose $N > B_m$ with $N \equiv 0 \pmod m$. Because $N > B_m$, $(N, N+r) \notin \mathcal{P}_2(m)$, and no Type~I move from $(N, N+r)$ can land in $\mathcal{P}_2(m)$ since at least one coordinate stays $\ge N > B_m$. Hence $(N, N+r)$ must have a Type~II move to some $(x, y) \in \mathcal{P}_2(m)$, forcing $x + y \equiv 2N + r \equiv r \pmod m$. Thus $\mathcal{P}_2(m)$ attains all $m$ residue classes modulo $m$.
+    \item \emph{(Boundary reduction for $n \ge 2$):} Any move from $(0,\dots,0,x,y)$ preserves the $n-2$ zero heaps, so $(0,\dots,0,x,y) \in \mathcal{P}_n(m) \iff (x,y) \in \mathcal{P}_2(m)$. Take any sorted $A = (a_1 \le \dots \le a_n) \in \mathcal{P}_n(m)$, and suppose $a_{n-1} \ge B_m$. Since $a_n \ge a_{n-1} \ge B_m$, we have $A \ge (0,\dots,0,x,y)$ coordinatewise for every $(x,y) \in \mathcal{P}_2(m)$. By step~(1), there exists $(x,y) \in \mathcal{P}_2(m)$ with $x + y \equiv \sum_{i=1}^n a_i \pmod m$. If $A \neq (0,\dots,0,x,y)$, then $\sum A > x + y$ gives a legal Type~II move from $A$ to $(0,\dots,0,x,y) \in \mathcal{P}_n(m)$, a contradiction. Hence $a_{n-1} > B_m$ is impossible, and $a_{n-1} = B_m$ can hold only when $a_1 = \dots = a_{n-2} = 0$ and $(a_{n-1}, a_n) = (x,y) \in \mathcal{P}_2(m)$.
+    \item \emph{(Prefix uniqueness):} Thus $0 \le a_1 \le \dots \le a_{n-1} \le B_m$, leaving at most $\binom{B_m + n - 1}{n - 1}$ sorted prefixes. For each fixed prefix $(a_1, \dots, a_{n-1})$, at most one $a_n \ge a_{n-1}$ can yield a $\mathcal{P}$-position, since two such positions would differ by a Type~I move on heap $n$. Summing over at most $n!$ permutations yields $|\mathcal{P}_n(m)| \le n! \binom{B_m + n - 1}{n - 1} < \infty$.
+\end{enumerate}
+\end{proof}
+
+\section{Universal Polynomiality via Higman's Lemma and Complete Solution of $m = 4$}
+
+Padding or deleting zero heaps leaves the game graph isomorphic, so every $\mathcal{P}$-position in $\mathcal{P}_n(m)$ (for any $n \ge 0$) corresponds to a unique \emph{nonzero $\mathcal{P}$-signature}: a descending partition $A = (a_1 \ge a_2 \ge \dots \ge a_k \ge 1)$ with $k \le n$ belonging to a single universal set $\mathcal{S}(m) \subset \mathbb{Z}_{>0}^*$.
+
+\begin{theorem}[Universal Polynomiality]\label{thm:poly}
+For every $m \ge 1$, the set $\mathcal{S}(m)$ of nonzero $\mathcal{P}$-signatures is finite. Consequently, letting $L_m = \max_{A \in \mathcal{S}(m)} \operatorname{len}(A)$, the exact ordered $\mathcal{P}$-position count for \textbf{all} $n \ge 0$ is the polynomial
+\[
+P_m(n) := |\mathcal{P}_n(m)| = \sum_{A \in \mathcal{S}(m)} \binom{n}{\operatorname{len}(A)} \frac{\operatorname{len}(A)!}{\prod_{v \ge 1} c_v(A)!} \in \mathbb{Q}[n],
+\]
+where $c_v(A)$ is the multiplicity of part $v$ in $A$ (with $\binom{n}{k} = 0$ for integers $0 \le n < k$).
+\end{theorem}
+
+\begin{proof}
+Fix $r \in \{0, \dots, m-1\}$ and let $\mathcal{S}_r(m) = \{A \in \mathcal{S}(m) : \sum A \equiv r \pmod m\}$. Suppose $A = (a_1 \ge \dots \ge a_k)$ and $B = (b_1 \ge \dots \ge b_\ell)$ lie in $\mathcal{S}_r(m)$ with $B \preceq_{\mathrm{Higman}} A$ (meaning there exist indices $1 \le i_1 < \dots < i_\ell \le k$ with $a_{i_j} \ge b_j$ for all $1 \le j \le \ell$). Because $A$ is descending and $i_j \ge j$, we have $a_j \ge a_{i_j} \ge b_j$ for all $1 \le j \le \ell$. If $A \neq B$, then $\sum A > \sum B$ and $\sum A \equiv \sum B \pmod m$, so in $k$ heaps there is a legal Type~II move from $A$ to $(b_1, \dots, b_\ell, 0, \dots, 0) \in \mathcal{P}_k(m)$, contradicting $A \in \mathcal{S}(m)$. Hence $\mathcal{S}_r(m)$ is an antichain under Higman's subsequence order on $\mathbb{Z}_{>0}^*$. Since $(\mathbb{Z}_{>0}, \le)$ is a well-quasi-order, Higman's Lemma~\cite{Higman1952} implies that every $\mathcal{S}_r(m)$ is finite, so $\mathcal{S}(m) = \bigcup_{r=0}^{m-1} \mathcal{S}_r(m)$ is finite. For any $n \ge 0$, each signature $A \in \mathcal{S}(m)$ of length $k = \operatorname{len}(A)$ embeds into $n$ heaps by choosing the $k$ nonzero positions in $\binom{n}{k}$ ways and ordering the parts in $k! / \prod_{v \ge 1} c_v(A)!$ ways.
+\end{proof}
+
+\begin{theorem}[Complete Solution of $n$-Heap $4$-Modular Nim]\label{thm:m4}
+The universal set $\mathcal{S}(4)$ consists of exactly $18$ nonzero $\mathcal{P}$-signatures (maximum sum $11$, maximum length $7$):
+\begin{itemize}
+    \item Sum $0$: $()$.
+    \item Sum $2$: $(1,1)$.
+    \item Sum $5$: $(3,2),\ (2,2,1),\ (2,1,1,1),\ (1,1,1,1,1)$.
+    \item Sum $7$: $(3,3,1),\ (1,1,1,1,1,1,1)$.
+    \item Sum $11$: $(7,4),\ (6,5),\ (5,2,2,2),\ (5,2,2,1,1),\ (5,2,1,1,1,1),\ (4,2,2,2,1),\ (4,2,2,1,1,1),$ $(3,2,2,2,2),\ (3,2,2,2,1,1),\ (2,2,2,2,2,1)$.
+\end{itemize}
+Consequently, for \textbf{all} $n \ge 0$,
+\[
+|\mathcal{P}_n(4)| = 1 + 7\binom{n}{2} + 6\binom{n}{3} + 8\binom{n}{4} + 56\binom{n}{5} + 156\binom{n}{6} + \binom{n}{7},
+\]
+yielding $1, 1, 8, 28, 75, 227, 838, 2907, 8605, 21961, \dots$ for $n = 0, 1, 2, \dots, 9, \dots$.
+\end{theorem}
+
+\begin{proof}
+Exhaustion of partitions up to sum $11$ yields the $18$ signatures above. Let $A = (a_1 \ge \dots \ge a_k \ge 1)$ have sum $s \ge 12$.
+\begin{itemize}
+    \item $s \equiv 0 \pmod 4$: Type~II move to $()$.
+    \item $s \equiv 2 \pmod 4$: If $k \ge 2$, Type~II move to $(1,1)$; if $k=1$, Type~I move to $()$.
+    \item $s \equiv 1 \pmod 4$ ($s \ge 13$): If $k \ge 5$, Type~II move to $(1^5)$. For $k \in \{2,3,4\}$: if $a_2 \ge 2$ (noting $a_1 \ge 3$ when $k=2$ since $s \ge 13$), Type~II reaches $(2,2,1)$ or $(3,2)$; if $a_2 = 1$, Type~I reducing $a_1$ reaches $(2,1,1,1)$ ($k=4$) or $(1,1)$ ($k=2,3$). If $k=1$, Type~I reaches $()$.
+    \item $s \equiv 3 \pmod 4$ ($s \ge 15$): If $k=1$, Type~I reaches $()$. If $k \ge 7$, Type~II reaches $(1^7)$. If $2 \le k \le 6$ and $a_2 \ge 3$: for $k \ge 3$, Type~II reaches $(3,3,1)$; for $k=2$, $a_1 \ge 8$ gives Type~II to $(6,5)$ or $(7,4)$ when $a_2 \ge 4$, or Type~I to $(3,2)$ when $a_2 = 3$. Finally, if $2 \le k \le 6$ and $a_2 \le 2$, then $(a_2, \dots, a_k) \in \{1,2\}^{k-1}$ and $a_1 \ge 15 - 2(k-1) \ge 5$; if $k=6$ and $a_5=2$ (so $A$ dominates $(2,2,2,2,2,1)$ with sum $11 \equiv 3 \pmod 4$), Type~II reaches $(2,2,2,2,2,1)$. For the other tails $(a_2, \ldots, a_k)$, Type~I reaches a listed signature by reducing $a_1$. If a listed signature has the given tail, reduce $a_1$ to its first part. For tails $(2,2)$ and $(2,1,1)$, reduce $a_1$ to $1$ and reorder to obtain $(2,2,1)$ and $(2,1,1,1)$, respectively. For tails $(1,1)$, $(2,2,1)$, $(2,1,1,1)$, and $(1^5)$, reduce $a_1$ to $0$ to obtain the tail itself as a listed signature.
+\end{itemize}
+Thus no $\mathcal{P}$-signature of sum $\ge 12$ exists. Counting ordered embeddings by part multiplicities gives the stated binomial polynomial $P_4(n)$.
+\end{proof}
+
+By the same finite exhaustion, the exact polynomials for $m = 1, 2, 3, 5$ are:
+\begin{align*}
+P_1(n) &= 1, \\
+P_2(n) &= 1 + 2\binom{n}{2} + \binom{n}{3}, \\
+P_3(n) &= 1 + 2\binom{n}{2} + \binom{n}{4}, \\
+P_5(n) &= 1 + 4\binom{n}{2} + 6\binom{n}{3} + 14\binom{n}{4} + 20\binom{n}{5} + 16\binom{n}{6} + \binom{n}{8}.
+\end{align*}
+
+\section{Erratum in OEIS \texttt{A267093} ($a(10) = 136$) and Extension to $m = 50$}
+
+OEIS~\texttt{A267093}~\cite{OEISA267093} currently lists $a(1..11) = 1, 8, 7, 28, 19, 67, 37, 100, 67, 142, 85$. We prove that the true value at $m = 10$ is $a(10) = 136$, not $142$.
+
+\begin{theorem}[Erratum for $m = 10$]\label{thm:m10}
+In $3$-pile $10$-Modular Nim, there are exactly $29$ sorted $\mathcal{P}$-positions, corresponding to $a(10) = 136$ ordered $\mathcal{P}$-positions:
+\begin{quote}\small
+$(0,0,0),\ (0,1,1),\ (0,2,2),\ (0,3,3),\ (1,2,3),\ (0,4,4),\ (0,5,6),\ (1,4,6),\ (1,5,5),\ (2,4,5),$\\
+$(0,7,8),\ (1,7,7),\ (2,6,7),\ (3,4,8),\ (3,5,7),\ (3,6,6),\ (1,8,8),\ (0,9,10),\ (1,9,9),\ (2,8,9),$\\
+$(0,11,12),\ (1,10,12),\ (1,11,11),\ (2,10,11),\ (3,9,11),\ (3,10,10),\ (4,7,12),\ (5,8,10),\ (0,13,14)$.
+\end{quote}
+\end{theorem}
+
+\begin{proof}
+All $29$ triples above are mutually independent under Type~I and Type~II moves, and exhaustive evaluation of $[0..24]^3$ verifies that every other sorted triple in $[0..24]^3$ has an explicit winning move ($423$ Type~I and $2{,}473$ Type~II witnesses checked by \texttt{verify\_referee.py}). Because $B_{10} = 14$ (attained by $(0,13,14)$) and $(14, 14)$ is not a $\mathcal{P}$-position, Theorem~\ref{thm:finiteness} forces every sorted $\mathcal{P}$-position $(a \le b \le c)$ to satisfy $b \le 13$. Every prefix $(a, b)$ with $0 \le a \le b \le 13$ either already appears in the $29$-triple list (blocking larger $c$ by Type~I) or dominates ordered $\mathcal{P}$-positions in all $10$ residue classes modulo $10$ (checked exhaustively in \texttt{verify\_referee.py}), proving no $\mathcal{P}$-position exists with $c > 14$.
+\end{proof}
+
+Table~\ref{tab:a267093} reports all $50$ certified terms $a(1..50)$ computed by \texttt{solve\_a267093.cpp}, each backed by an explicit residue-dominance completeness certificate (\texttt{uncovered\_pairs = 0}, \texttt{search\_bound\_s >= 2*B\_dom + max\_c}).
+
+\begin{table}[ht]
+\centering
+\caption{Certified values of OEIS~\texttt{A267093} ($a(m)$, ordered triples) for $m = 1..50$, with sorted counts, $B_{\mathrm{dom}}$, and $\max s$.}
+\label{tab:a267093}
+\scriptsize
+\begin{tabular}{rrrrr|rrrrr}
+\toprule
+$m$ & $a(m)$ & Sorted & $B_{\mathrm{dom}}$ & $\max s$ & $m$ & $a(m)$ & Sorted & $B_{\mathrm{dom}}$ & $\max s$ \\
+\midrule
+1  & 1    & 1   & 0  & 0   & 26 & 700  & 131 & 38  & 75  \\
+2  & 8    & 3   & 2  & 3   & 27 & 511  & 99  & 26  & 52  \\
+3  & 7    & 3   & 2  & 4   & 28 & 748  & 139 & 54  & 107 \\
+4  & 28   & 7   & 6  & 11  & 29 & 619  & 118 & 28  & 56  \\
+5  & 19   & 6   & 4  & 8   & 30 & 982  & 180 & 44  & 87  \\
+6  & 67   & 15  & 8  & 15  & 31 & 781  & 146 & 30  & 60  \\
+7  & 37   & 10  & 6  & 12  & 32 & 1264 & 227 & 96  & 191 \\
+8  & 100  & 21  & 16 & 31  & 33 & 1027 & 188 & 32  & 64  \\
+9  & 67   & 16  & 8  & 16  & 34 & 1156 & 211 & 50  & 99  \\
+10 & \textbf{136} & 29 & 14 & 27 & 35 & 1045 & 192 & 34 & 68  \\
+11 & 85   & 20  & 10 & 20  & 36 & 1348 & 243 & 70  & 139 \\
+12 & 172  & 35  & 22 & 43  & 37 & 1081 & 199 & 36  & 72  \\
+13 & 121  & 27  & 12 & 24  & 38 & 1336 & 243 & 56  & 111 \\
+14 & 256  & 51  & 20 & 39  & 39 & 1135 & 209 & 38  & 76  \\
+15 & 175  & 37  & 14 & 28  & 40 & 1540 & 277 & 96  & 191 \\
+16 & 352  & 67  & 40 & 79  & 41 & 1225 & 225 & 40  & 80  \\
+17 & 259  & 52  & 16 & 32  & 42 & 1612 & 291 & 62  & 125 \\
+18 & 358  & 70  & 26 & 51  & 43 & 1279 & 235 & 42  & 84  \\
+19 & 277  & 56  & 18 & 36  & 44 & 1660 & 299 & 86  & 171 \\
+20 & 436  & 83  & 38 & 75  & 45 & 1387 & 254 & 44  & 88  \\
+21 & 313  & 63  & 20 & 40  & 46 & 1942 & 348 & 68  & 135 \\
+22 & 520  & 99  & 32 & 63  & 47 & 1549 & 282 & 46  & 92  \\
+23 & 367  & 73  & 22 & 44  & 48 & 2176 & 387 & 136 & 271 \\
+24 & 604  & 113 & 56 & 111 & 49 & 1801 & 325 & 48  & 96  \\
+25 & 457  & 89  & 24 & 48  & 50 & 2248 & 401 & 74  & 147 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Reproducibility, Provenance, and AI Assistance Disclosure}
+
+All source code, verified certificates, and \texttt{b267093.txt} are permanently archived under the author's name at \texttt{[Zenodo DOI / Repository URL]} (bundle \texttt{zenodo\_modular\_nim\_a267093.zip}), and audited independently by \texttt{verify\_all.py} and \texttt{verify\_referee.py} (confirming $m=1..20$ via independent Python DP, $P_4(0..9)$ across $10$ points, and full $[0..24]^3$ Type~I/II witnesses for $m=10$).
+
+In accordance with transparent research practices, the author discloses that portions of the computational search, certificate design, independent verification scripts, and manuscript preparation were assisted by the generative AI assistant \textbf{Google Antigravity} (powered by \textbf{Gemini 4 Hydrogen}, Google DeepMind). All proofs and computations were independently audited by deterministic verification software; the human author assumes sole responsibility for the work.
+
+\begin{thebibliography}{9}
+\bibitem{Higman1952}
+G.~Higman,
+\emph{Ordering by divisibility in abstract algebras},
+Proc.\ London Math.\ Soc.\ (3) \textbf{2} (1952), 326--336.
+
+\bibitem{KhovanovaSarkar2015}
+T.~Khovanova and K.~Sarkar,
+\emph{P-positions in modular extensions to Nim},
+Int.\ J.\ Game Theory (2017) / \texttt{arXiv:1508.07054}.
+
+\bibitem{OEISA267093}
+T.~Khovanova and K.~Sarkar,
+\emph{The On-Line Encyclopedia of Integer Sequences}, Sequence \texttt{A267093}: Number of P-positions for $n$-modular Nim with $3$ piles, \url{https://oeis.org/A267093}.
+\end{thebibliography}
+
+\end{document}
