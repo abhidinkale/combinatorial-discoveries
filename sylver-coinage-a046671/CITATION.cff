@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software or dataset, please cite it as below."
+title: "Exact Structural Theorems, Periodic Level-Set Dichotomy, and 19,983-Term Extension for Conway's Sylver Coinage G(3, n) (OEIS A046671)"
+authors:
+  - family-names: "Dinkale"
+    given-names: "Abhijeet"
+date-released: 2026-12-02
+keywords:
+  - Sylver Coinage
+  - combinatorial game theory
+  - Sprague-Grundy values
+  - OEIS A046671
+license: MIT
